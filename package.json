@@ -1,0 +1,25 @@
+{
+  "name": "dex-project",
+  "version": "1.0.0",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "node": "hardhat node",
+    "deploy": "hardhat run scripts/deploy.ts",
+    "deploy:local": "hardhat run scripts/deploy.ts --network localhost",
+    "deploy:hardhat": "hardhat run scripts/deploy.ts --network hardhat",
+    "start:node": "hardhat node &",
+    "start": "npm run node & npm run deploy:local",
+    "frontend": "cd ../dex-test && npm start",
+    "dev": "concurrently \"npm run node\" \"npm run deploy:local\" \"npm run frontend\""
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^3.0.0",
+    "concurrently": "^8.2.0",
+    "dotenv": "^16.0.3",
+    "hardhat": "^2.17.0"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.4.0"
+  }
+}
